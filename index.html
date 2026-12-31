@@ -207,6 +207,8 @@ body.entry>*:not(canvas):not(#ca-entry){visibility:hidden!important}
 #ca-login-form[hidden],#ca-register-form[hidden],#ca-choices[hidden]{display:none!important}
 #ca-auth-note{overflow-wrap:anywhere}
 @media(max-height:560px){#ca-entry .ca-panel{padding:12px 16px}.ca-input{height:38px;margin:5px 0}#ca-entry .ca-emblem{display:none}#ca-entry .ca-sub{margin:2px 0 6px}}
+.sides button,.sides button:focus{outline:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
+#cineStart #sout{width:auto;padding:7px 20px;margin:6px auto 0;background:#a32222;color:#fff}
 </style></head><body><div id="ca-entry" role="dialog" aria-modal="true" aria-label="حساب ساحة المكعبات">
  <section class="ca-panel" id="ca-login">
   <div class="ca-emblem">⚔️</div>
@@ -243,7 +245,7 @@ body.entry>*:not(canvas):not(#ca-entry){visibility:hidden!important}
 <div id="hot"><button class="btn" id="cmb">👊<br>كومبات</button></div>
 <div id="skb"><button class="btn sk" id="s0"></button><button class="btn sk" id="s1"></button><button class="btn sk" id="s2"></button><button class="btn sk" id="blk">🛡️<br>صد</button></div><button class="btn" id="talk">تحدّث</button><div id="dlg"></div>
 <button class="btn side" id="dsh" style="right:14px">داش</button><button class="btn side" id="jmp" style="right:80px">قفز</button>
-<div id="cineStart"><div class="start-card"><h2>اختار جهتك!</h2><div class="sides"><button id="sp"><b style="color:#ff4a3d">القراصنة</b><img id="imp" alt=""><small>تحدّى البحرية<br>اهزم قطاع الطرق<br>ارفع الباونتي</small></button><button id="sm"><b style="color:#4aa3ff">البحرية</b><img id="imm" alt=""><small>لاحق القراصنة<br>احمِ الجزر<br>اجمع الشرف</small></button></div><button id="sfast"></button><button id="sctrl"></button><p>يقلل اللاق بإيقاف الظلال  (مناسب للموبايل)</p></div></div>
+<div id="cineStart"><div class="start-card"><h2>اختار جهتك!</h2><div class="sides"><button id="sp"><b style="color:#ff4a3d">القراصنة</b><img id="imp" alt=""><small>تحدّى البحرية<br>اهزم قطاع الطرق<br>ارفع الباونتي</small></button><button id="sm"><b style="color:#4aa3ff">البحرية</b><img id="imm" alt=""><small>لاحق القراصنة<br>احمِ الجزر<br>اجمع الشرف</small></button></div><button id="sfast"></button><button id="sctrl"></button><button id="sout" type="button">🚪 تسجيل الخروج</button><p>يقلل اللاق بإيقاف الظلال  (مناسب للموبايل)</p></div></div>
 <script>/**
  * @license
  * Copyright 2010-2021 Three.js Authors
@@ -905,12 +907,13 @@ function radar(p){let tx=npc.position.x,tz=npc.position.z,text='❗ اذهب إ�
  const dx=tx-p.x,dz=tz-p.z,far=Math.hypot(dx,dz),on=!cineActive&&far>4&&!document.body.classList.contains('nocmp');
  txt(goalEl,text+(on?' • '+Math.round(far)+' م':''));arrow.visible=on&&!arrowDone;const c=$('cmp').children;c[0].style.transform='rotate('+Math.atan2(dx*Math.cos(yaw)-dz*Math.sin(yaw),-dx*Math.sin(yaw)-dz*Math.cos(yaw))+'rad)';c[2].style.display=!(stage%2)&&q?'':'none';
  if(on&&!arrowDone){const r=3+Math.sin(t*5)*.3;arrow.position.set(p.x+dx/far*r,p.y+.35,p.z+dz/far*r);arrow.rotation.y=Math.atan2(dx,dz);tp.set(tx,gh(tx,tz),tz);place(mark,tp,5)}else mark.style.display='none';
- const bt=$('bty'),bk=side+B[side];if(bt._k!==bk){bt._k=bk;bt.textContent=(side==='p'?'☠️ ':'⚓ ')+unit()+': '+B[side].toLocaleString('en')}}
+ const bt=$('bty'),nm2=localStorage.getItem('cube_player_name')||'',bk=side+B[side]+nm2;if(bt._k!==bk){bt._k=bk;bt.textContent=(nm2?'👤 '+nm2+' | ':'')+(side==='p'?'☠️ ':'⚓ ')+unit()+': '+B[side].toLocaleString('en')}}
 {const P=document.createElement('div');P.id='set';P.innerHTML='<b>⚙️ الإعدادات</b><button id="sx">✕</button><div id="sg"></div>';const G=document.createElement('button');G.id='gear';G.textContent='⚙️';document.body.append(G,P);
  const has=c=>document.body.classList.contains(c),save=(k,v)=>{try{localStorage.setItem(k,v?1:0)}catch(e){}},tap=id=>{const e=$(id);if(!e)return;if(e.onpointerdown)e.onpointerdown(new PointerEvent('pointerdown'));else e.click()};
  for(const[k,c]of[['cube_nocmp','nocmp']])try{if(localStorage.getItem(k)==='1')document.body.classList.add(c)}catch(e){}
  const rows=[['mute',()=>'🔊 الأصوات: '+(mute?'مطفية':'شغّالة'),()=>tap('mute')],['gfx',()=>'✨ الرسومات: '+(fast?'سريعة':'HD'),()=>tap('fast')],['mode',()=>'🎮 التحكم: '+(nm?'الجديد':'التقليدي'),()=>tap('ctl')],['lock',()=>nm?'🎯 القفل: '+(lockOn?'شغّال':'مطفي'):'🎯 القفل: للوضع الجديد',()=>{if(nm){lockOn=!lockOn;lock=null}}],['cmp',()=>'🧭 البوصلة: '+(has('nocmp')?'مطفية':'شغّالة'),()=>save('cube_nocmp',document.body.classList.toggle('nocmp'))],['logout',()=>'🚪 تسجيل الخروج',()=>{P.classList.remove('open');$('ca-out').click()}]];
- if($('lbb'))rows.push(['top',()=>'🏆 المتصدرين',()=>{P.classList.remove('open');tap('lbb')}]);
+ let outT=0;rows.push(['out',()=>Date.now()-outT<4000?'🚪 اضغط مرة ثانية للخروج':'🚪 تسجيل الخروج',()=>{if(Date.now()-outT<4000)$('ca-out').onclick();else outT=Date.now()}]);
+  if($('lbb'))rows.push(['top',()=>'🏆 المتصدرين',()=>{P.classList.remove('open');tap('lbb')}]);
  const draw=()=>rows.forEach(([id,t])=>$('set_'+id).textContent=t());
  for(const[id,,f]of rows){const b=document.createElement('button');b.id='set_'+id;b.onclick=()=>{f();draw()};$('sg').append(b)}
  P.append(goalEl);const open=e=>{e.preventDefault();draw();P.classList.toggle('open')};G.onpointerdown=open;$('sx').onclick=()=>P.classList.remove('open')}
@@ -1384,7 +1387,7 @@ const FIREBASE_CONFIG={apiKey:'AIzaSyByM6Pr75v4CPpM2EQkB0sSg9ANg3EZaQ0',authDoma
  const $=id=>document.getElementById(id),root=$('ca-entry'),note=$('ca-auth-note'),gameStart=$('cineStart');
  const KEYS=['cube_rpg','cubeB_p','cubeB_m','cube_intro_seen','cube_player_name','cube_side','cube_ctrl','cube_arrowdone','cube_nocmp'];
  const resume=sessionStorage.getItem('cube_after_login')==='1';
- for(const[id,v]of[['sp','p'],['sm','m']])$(id).addEventListener('click',()=>put('cube_side',v));
+ for(const[id,v]of[['sp','p'],['sm','m']])$(id).addEventListener('click',()=>{window.sidePicked=true;put('cube_side',v)});
  const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
  const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
  const clearGameData=()=>{try{KEYS.forEach(k=>localStorage.removeItem(k));localStorage.removeItem('cube_uid')}catch(e){}};
@@ -1399,7 +1402,7 @@ const FIREBASE_CONFIG={apiKey:'AIzaSyByM6Pr75v4CPpM2EQkB0sSg9ANg3EZaQ0',authDoma
  function enter(){document.body.classList.add('entry');scene.add(peaks);window.LOGIN_VIEW=view}
  function leave(){if(!window.LOGIN_VIEW)return;window.LOGIN_VIEW=null;document.body.classList.remove('entry');scene.remove(peaks);cam.clearViewOffset();me.position.copy(home);me.rotation.y=homeR;[scene.fog.near,scene.fog.far]=fog}
  function playIntro(){sessionStorage.setItem('cube_arena_intro_requested','1');sessionStorage.setItem('cube_after_login','1');location.reload()}
- function toGame(){root.style.display='none';leave();gameStart.style.display='flex';gameStart.style.opacity='1'}
+ function toGame(){root.style.display='none';leave();if(window.sidePicked)return;gameStart.style.display='flex';gameStart.style.opacity='1'}
  function proceed(){get('cube_intro_seen')==='1'?toGame():playIntro()}
  $('ca-replay').onclick=playIntro;
  const errorText={
@@ -1439,10 +1442,13 @@ const FIREBASE_CONFIG={apiKey:'AIzaSyByM6Pr75v4CPpM2EQkB0sSg9ANg3EZaQ0',authDoma
    window.NOSAVE=true;clearGameData();put('cube_uid',u.uid);
    if(get('cube_uid')===u.uid){sessionStorage.setItem('cube_after_login','1');location.reload();return}
   }
-  if(data&&data.save){for(const k of KEYS)if(data.save[k]!=null)put(k,data.save[k])}
+  if(data&&data.save){const rank=v=>{try{const o=JSON.parse(v)||{};return (+o.lvl||1)*1e12+(+o.xp||0)}catch(e){return 0}},mine=prev===u.uid;
+    for(const k of KEYS){let v=data.save[k];if(v==null)continue;const old=get(k);
+     if(mine&&old!=null){if(k==='cube_rpg'&&rank(old)>=rank(v))continue;if(k.startsWith('cubeB_'))v=Math.max(+old||0,+v||0)}
+     put(k,v)}}
   if(seen)put('cube_intro_seen','1');
-  const side=get('cube_side');if(side)$(side==='m'?'sm':'sp').style.outline='4px solid #ffd21f';
-  put('cube_uid',u.uid);put('cube_player_name',username||((u.displayName||'بطل').slice(0,18)));
+  
+  put('cube_uid',u.uid);put('cube_player_name',username||((u.displayName||'بطل').slice(0,18)));put('cube_last_user',get('cube_player_name'));
   if(isNew){put('cube_intro_seen','0')}
   loadRPG();for(const k of ['p','m']){const n=Number(get('cubeB_'+k));if(Number.isFinite(n))B[k]=n}
   let last='';
@@ -1456,7 +1462,7 @@ const FIREBASE_CONFIG={apiKey:'AIzaSyByM6Pr75v4CPpM2EQkB0sSg9ANg3EZaQ0',authDoma
   };
   await push();
   if(window.cubeArenaSaveTimer)clearInterval(window.cubeArenaSaveTimer);
-  window.cubeArenaSaveTimer=setInterval(()=>push().catch(()=>{}),8000);
+  window.cubeArenaSaveTimer=setInterval(()=>push().catch(()=>{}),5000);
   if(!window.cubeArenaVisibilityBound){document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')push().catch(()=>{})});window.addEventListener('pagehide',()=>push().catch(()=>{}));window.cubeArenaVisibilityBound=true}
   $('ca-choices').hidden=true;$('ca-login-form').hidden=true;$('ca-register-form').hidden=true;
   $('ca-replay').hidden=get('cube_intro_seen')!=='1';
@@ -1503,27 +1509,27 @@ const FIREBASE_CONFIG={apiKey:'AIzaSyByM6Pr75v4CPpM2EQkB0sSg9ANg3EZaQ0',authDoma
  $('ca-login-pass').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
  $('ca-out').onclick=async()=>{
   if(busy)return;setBusy(true);
-  try{await push();if(window.cubeArenaSaveTimer)clearInterval(window.cubeArenaSaveTimer);await auth.signOut();currentRef=null;push=async()=>{};window.NOSAVE=true;clearGameData();location.reload()}
-  catch(e){showError(e)}finally{setBusy(false)}
- };
+  try{await firebaseReady();await push();if(window.cubeArenaSaveTimer)clearInterval(window.cubeArenaSaveTimer);await auth.signOut();currentRef=null;push=async()=>{};window.NOSAVE=true;clearGameData();for(const k of ['cube_after_login','cube_arena_intro_requested','cube_arena_intro_done'])sessionStorage.removeItem(k);location.reload()}
+  catch(e){showError(e);$('sout').textContent='تعذر الخروج، تحقق من الإنترنت'}finally{setBusy(false)}
+  };
+  let armed=0;$('sout').onclick=()=>{if(Date.now()-armed<4000)$('ca-out').onclick();else{armed=Date.now();$('sout').textContent='اضغط مرة ثانية للتأكيد'}};
  if(sessionStorage.getItem('cube_after_login')==='1'){
   root.style.display='none';
   if(sessionStorage.getItem('cube_arena_intro_requested')!=='1'){sessionStorage.removeItem('cube_after_login');gameStart.style.display='flex';gameStart.style.opacity='1'}
- }else{gameStart.style.display='none';enter();show('ca-choices')}
+ }else{gameStart.style.display='none';enter();if(get('cube_uid')){show('');note.textContent='جارٍ تسجيل دخولك…'}else show('ca-choices')}
+  $('ca-login-user').value=get('cube_last_user')||'';
  if(sessionStorage.getItem('cube_arena_intro_requested')!=='1'){
   firebaseReady().then(()=>{
-   const keepAuthForScene=resume||sessionStorage.getItem('cube_arena_intro_requested')==='1';
-   auth.onAuthStateChanged(async u=>{
-    if(!u)return;
+      auth.onAuthStateChanged(async u=>{
+    if(!u){if(!manualAuthInProgress&&!resume&&$('ca-login-form').hidden&&$('ca-register-form').hidden)show('ca-choices');return}
     if(manualAuthInProgress||manualSessionApproved)return;
-    if(!keepAuthForScene){await auth.signOut().catch(()=>{});return}
-    try{
+        try{
      const snap=await db.collection('players').doc(u.uid).get();
           const username=(snap.exists&&snap.data().username)||u.displayName||'بطل';
      await activate(u,username,false);
-    }catch(e){showError(e)}
+    }catch(e){show('ca-choices');showError(e)}
    });
-  }).catch(configMessage);
+  }).catch(e=>{if(!resume)show('ca-choices');configMessage(e)});
  }
 })();
 </script>
